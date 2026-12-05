@@ -4,7 +4,7 @@
 
 A stack of self-hosted media managers and streamer along with VPN. 
 
-Stack include VPN, Radarr, Sonarr, Prowlarr, qBittorrent, Jellyseerr and Jellyfin.
+Stack include VPN, Radarr, Sonarr, Prowlarr, qBittorrent, Seerr and Jellyfin.
 
 ## Requirements
 
@@ -103,11 +103,12 @@ Sonarr can also be configured in similar way.
 - When you access the jellyfin for first time using browser, A guided configuration will guide you to configure jellyfin. Just follow the guide.
 - Add media library folder and choose /data/movies/
 
-## Configure Jellyseerr
+## Configure Seerr
 
-- Open Jellyfin at http://localhost:5055
-- When you access the jellyseerr for first time using browser, A guided configuration will guide you to configure jellyseerr. Just follow the guide and provide the required details about sonarr and Radarr.
-- Follow the Overseerr document (Jellyseerr is fork of overseerr) for detailed setup - https://docs.overseerr.dev/ 
+- Open Seerr at http://localhost:5055
+- When you access the seerr for first time using browser, A guided configuration will guide you to configure seerr. Just follow the guide and provide the required details about sonarr and Radarr.
+- Follow the Seerr documentation for detailed setup - https://docs.seerr.dev/
+- Seerr runs as UID 1000, so its config volume must be owned by `1000:1000`. Existing Jellyseerr/Overseerr data is migrated automatically on first start.
 
 ## Configure Prowlarr
 
@@ -246,9 +247,9 @@ location /qbt/ {
     }
 ```
 
-## Jellyseerr Nginx proxy
+## Seerr Nginx proxy
 
-**Currently Jellyseerr/Overseerr doesnot officially support the subfolder/path reverse proxy. They have a workaround documented here without an official support. Find it [here](https://docs.overseerr.dev/extending-overseerr/reverse-proxy)**
+**Currently Seerr doesnot officially support the subfolder/path reverse proxy. They have a workaround documented here without an official support. Find it [here](https://docs.seerr.dev/extending-seerr/reverse-proxy)**
 
 ```
 location / {

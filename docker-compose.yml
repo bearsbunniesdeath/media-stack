@@ -41,7 +41,7 @@ services:
   qbittorrent:
     profiles: ["vpn", "no-vpn"]
     container_name: qbittorrent
-    image: lscr.io/linuxserver/qbittorrent:4.6.7
+    image: lscr.io/linuxserver/qbittorrent:5.3.1
 
     # Unomment below if vpn is enabled
     # depends_on:               # Uncomment this line if vpn is enabled
@@ -73,7 +73,7 @@ services:
   radarr:
     profiles: ["vpn", "no-vpn"]
     container_name: radarr
-    image: lscr.io/linuxserver/radarr:6.0.4
+    image: lscr.io/linuxserver/radarr:7.0.3
     networks:
       - mynetwork   # Comment this line if VPN is enabled
     ## Uncomment below lines if VPN is enabled
@@ -92,7 +92,7 @@ services:
 
   sonarr:
     profiles: ["vpn", "no-vpn"]
-    image: linuxserver/sonarr:4.0.16
+    image: linuxserver/sonarr:4.0.20
     container_name: sonarr
     networks:
       - mynetwork   # Comment this line if VPN is enabled
@@ -113,7 +113,7 @@ services:
   prowlarr:
     profiles: ["vpn", "no-vpn"]
     container_name: prowlarr
-    image: linuxserver/prowlarr:2.3.0
+    image: linuxserver/prowlarr:3.1.0
 
     # Uncomment below if vpn is enabled
     # depends_on:               # Uncomment this line if vpn is enabled
@@ -134,25 +134,30 @@ services:
       - 9696:9696
     restart: unless-stopped
 
-  jellyseerr:
+  seerr:
     profiles: ["vpn", "no-vpn"]
-    image: fallenbagel/jellyseerr:2.7.3
-    container_name: jellyseerr
+    image: seerr/seerr:v3.5.2
+    init: true
+    container_name: seerr
     networks:
       - mynetwork
     environment:
-      - PUID=1000
-      - PGID=1000
       - TZ=UTC
     volumes:
-      - jellyseerr-config:/app/config
+      - seerr-config:/app/config # Must be owned by UID 1000 (container runs as the node user)
     ports:
       - 5055:5055
+    healthcheck:
+      test: wget --no-verbose --tries=1 --spider http://localhost:5055/api/v1/settings/public || exit 1
+      start_period: 20s
+      timeout: 3s
+      interval: 15s
+      retries: 3
     restart: unless-stopped
 
   jellyfin:
     profiles: ["vpn", "no-vpn"]
-    image: linuxserver/jellyfin:10.11.5
+    image: linuxserver/jellyfin:version-12.4ubu2604
     container_name: jellyfin
     networks:
       - mynetwork
@@ -195,7 +200,7 @@ volumes:
   prowlarr-config:
   jellyfin-config:
   qbittorrent-config:
-  jellyseerr-config:
+  seerr-config:
 
 networks:
   mynetwork:
